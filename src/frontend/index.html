@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mental Health Chatbot - Dr. Sarah</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-robot"></i>
+                    <h1>Dr. Sarah AI</h1>
+                </div>
+                <div class="subtitle">Intelligent Mental Health Assistant</div>
+                <div class="ai-badges">
+                    <span class="badge">🧠 AI-Powered</span>
+                    <span class="badge">💬 Natural Language</span>
+                    <span class="badge">🎯 Personalized</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Chat Container -->
+        <main class="chat-container">
+            <div class="chat-header">
+                <div class="chat-info">
+                    <div class="avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="chat-details">
+                        <h3>Dr. Sarah AI</h3>
+                        <p>Advanced AI Assistant • Microsoft Phi-2 Powered</p>
+                        <div class="status">
+                            <span class="status-dot"></span>
+                            <span>AI Online & Ready to Assist</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Messages -->
+            <div class="chat-messages" id="chatMessages">
+                <div class="welcome-message">
+                    <div class="welcome-content">
+                        <div class="welcome-avatar">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="welcome-text">
+                            <h3>Hello! I'm Dr. Sarah AI</h3>
+                            <p>I'm your intelligent mental health assistant, powered by advanced AI technology. I can help you with anxiety, stress, depression, and provide personalized support through natural conversation.</p>
+                            <div class="welcome-features">
+                                <div class="feature">
+                                    <i class="fas fa-shield-alt"></i>
+                                    <span>Confidential & Secure</span>
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-brain"></i>
+                                    <span>Microsoft Phi-2 AI Engine</span>
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-comments"></i>
+                                    <span>Natural Language Processing</span>
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-microphone"></i>
+                                    <span>Voice-Enabled Responses</span>
+                                </div>
+                            </div>
+                            <p class="welcome-note">How can I assist you today? I'm here to listen and provide AI-powered support.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Typing Indicator -->
+            <div class="typing-indicator" id="typingIndicator">
+                <div class="typing-dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <span class="typing-text">Dr. Sarah is typing...</span>
+            </div>
+
+            <!-- Voice Controls -->
+            <div class="voice-controls" id="voiceControls" style="display: none;">
+                <div class="voice-player">
+                    <button class="voice-btn" id="playVoice">
+                        <i class="fas fa-play"></i>
+                    </button>
+                    <button class="voice-btn" id="pauseVoice">
+                        <i class="fas fa-pause"></i>
+                    </button>
+                    <button class="voice-btn" id="stopVoice">
+                        <i class="fas fa-stop"></i>
+                    </button>
+                    <div class="voice-progress">
+                        <div class="voice-progress-bar" id="voiceProgressBar"></div>
+                    </div>
+                    <span class="voice-time" id="voiceTime">0:00</span>
+                </div>
+            </div>
+
+            <!-- Control Buttons -->
+            <div class="control-buttons">
+                <button class="btn-secondary" id="voiceToggle" title="Toggle voice responses on/off">
+                    <i class="fas fa-volume-up" id="voiceIcon"></i>
+                    <span id="voiceText">Voice On</span>
+                </button>
+                <button class="btn-secondary" id="clearChat" title="Clear chat history">
+                    <i class="fas fa-trash"></i>
+                    <span>Clear Chat</span>
+                </button>
+            </div>
+
+            <!-- Input Area -->
+            <div class="input-container">
+                <div class="input-wrapper">
+                    <textarea 
+                        id="messageInput" 
+                        placeholder="Ask me anything about mental health... I'm your AI assistant."
+                        rows="1"
+                        maxlength="1000"
+                    ></textarea>
+                    <button id="sendButton" class="send-button" disabled>
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+                <div class="input-footer">
+                    <span class="char-count" id="charCount">0/1000</span>
+                    <span class="privacy-note">
+                        <i class="fas fa-lock"></i>
+                        Your conversations are private and secure
+                    </span>
+                </div>
+            </div>
+        </main>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions" id="quickActions">
+            <button class="quick-action" data-message="I'm feeling anxious">
+                <i class="fas fa-heartbeat"></i>
+                I'm feeling anxious
+            </button>
+            <button class="quick-action" data-message="I'm feeling sad">
+                <i class="fas fa-heart-broken"></i>
+                I'm feeling sad
+            </button>
+            <button class="quick-action" data-message="I'm stressed about exams">
+                <i class="fas fa-graduation-cap"></i>
+                Exam stress
+            </button>
+            <button class="quick-action" data-message="I need someone to talk to">
+                <i class="fas fa-comments"></i>
+                Need to talk
+            </button>
+        </div>
+    </div>
+
+    <!-- Emergency Modal -->
+    <div class="modal" id="emergencyModal">
+        <div class="modal-content crisis-modal">
+            <div class="modal-header">
+                <h3><i class="fas fa-exclamation-triangle"></i> 🚨 Crisis Support & Emergency Resources</h3>
+            </div>
+            <div class="modal-body">
+                <div class="crisis-warning">
+                    <p><strong>If you're in immediate danger or having thoughts of self-harm, please reach out for help immediately.</strong></p>
+                </div>
+                
+                <div class="emergency-contacts">
+                    <h4>🌍 National Emergency Services:</h4>
+                    <div class="contact-grid">
+                        <div class="contact-item emergency">
+                            <strong>Emergency Services:</strong> 112 (Universal)
+                        </div>
+                        <div class="contact-item emergency">
+                            <strong>Police:</strong> 100
+                        </div>
+                        <div class="contact-item emergency">
+                            <strong>Medical Emergency:</strong> 108
+                        </div>
+                    </div>
+
+                    <h4>🇮🇳 India Mental Health Helplines:</h4>
+                    <div class="contact-grid">
+                        <div class="contact-item">
+                            <strong>iCALL:</strong> +91-9152987821<br>
+                            <small>Mon-Sat, 10 AM-8 PM</small>
+                        </div>
+                        <div class="contact-item">
+                            <strong>KIRAN Mental Health:</strong> 1800-599-0019<br>
+                            <small>24/7 Support</small>
+                        </div>
+                        <div class="contact-item">
+                            <strong>Vandrevala Foundation:</strong> +91-9999666555<br>
+                            <small>24/7 Crisis Support</small>
+                        </div>
+                        <div class="contact-item">
+                            <strong>AASRA:</strong> +91-9820466726<br>
+                            <small>24/7 Suicide Prevention</small>
+                        </div>
+                        <div class="contact-item">
+                            <strong>Sneha India:</strong> +91-044-24640050<br>
+                            <small>24/7 Emotional Support</small>
+                        </div>
+                    </div>
+
+                    <h4>🌐 International Helplines:</h4>
+                    <div class="contact-grid">
+                        <div class="contact-item">
+                            <strong>US Suicide Prevention:</strong> 988<br>
+                            <small>24/7 National Lifeline</small>
+                        </div>
+                        <div class="contact-item">
+                            <strong>Crisis Text Line:</strong> Text HOME to 741741<br>
+                            <small>24/7 Text Support</small>
+                        </div>
+                    </div>
+
+                    <h4>🎓 Campus Resources:</h4>
+                    <div class="contact-grid">
+                        <div class="contact-item">
+                            <strong>Your College Counseling Center</strong><br>
+                            <small>Contact your campus mental health services</small>
+                        </div>
+                        <div class="contact-item">
+                            <strong>Student Health Services</strong><br>
+                            <small>On-campus medical and mental health support</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="crisis-message">
+                    <p><strong>Remember:</strong> You are not alone. There are people who want to help you. Your life has value and meaning. Please reach out to one of these resources right now.</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" onclick="closeEmergencyModal()">
+                    <i class="fas fa-check"></i> I understand - I'll seek help
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
